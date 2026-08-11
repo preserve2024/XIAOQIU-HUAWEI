@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弹球 - 碰墙翻倍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar">
+        <span class="brand">⚫ 弹球实验室</span>
+        <button class="btn-dev" id="btnDeveloper">网站开发者</button>
+        <button class="btn-contact" id="btnContact">作者联系方式</button>
+    </nav>
+
+    <!-- ==================== Canvas 画布区域 ==================== -->
+    <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="mainCanvas"></canvas>
+        <div class="click-hint" id="clickHint">👆 点击屏幕生成小球</div>
+        <div class="ball-counter" id="ballCounter">
+            小球数量：<span id="ballCount">0</span>
+        </div>
+    </div>
+
+    <!-- ==================== 联系方式弹窗 ==================== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-icon">📧</div>
+            <p class="modal-text">作者联系方式：SERVICE@solitude.my<br>侵权请联系作者</p >
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
