@@ -1,0 +1,262 @@
+/* ============================================================
+   style.css — 弹球翻倍 · 全局样式
+   ============================================================ */
+
+:root {
+    --nav-height: 56px;
+    --bg: #08080f;
+    --nav-bg: rgba(8, 8, 18, 0.93);
+    --accent: #00e5ff;
+    --accent2: #ff4081;
+    --text: #ddd;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: var(--font);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar {
+    position: relative;
+    z-index: 100;
+    height: var(--nav-height);
+    min-height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 16px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+}
+
+.navbar .brand {
+    position: absolute;
+    left: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #666;
+    pointer-events: none;
+}
+
+.navbar button {
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    cursor: pointer;
+    color: #bbb;
+    background: var(--glass);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    white-space: nowrap;
+    outline: none;
+    font-family: var(--font);
+}
+
+.navbar button:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar button:active {
+    transform: scale(0.94);
+    transition: transform 0.1s ease;
+}
+
+.navbar .btn-dev {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.navbar .btn-dev:hover {
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.navbar .btn-contact {
+    border-color: var(--accent2);
+    color: var(--accent2);
+}
+.navbar .btn-contact:hover {
+    background: rgba(255, 64, 129, 0.12);
+    box-shadow: 0 0 30px rgba(255, 64, 129, 0.3);
+    border-color: var(--accent2);
+    color: #fff;
+}
+
+/* ---------- Canvas 容器 ---------- */
+.canvas-wrap {
+    flex: 1;
+    position: relative;
+    cursor: crosshair;
+    background: radial-gradient(ellipse at center, #101025 0%, #050510 100%);
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- 点击提示 ---------- */
+.click-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    animation: hintPulse 2.2s ease-in-out infinite;
+    transition: opacity 0.5s ease;
+}
+.click-hint.hidden {
+    opacity: 0;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* ---------- 小球计数 ---------- */
+.ball-counter {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 7px 15px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ball-counter span {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 17px;
+}
+
+/* ---------- 弹窗 ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    position: relative;
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 40px 36px 36px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    max-width: 420px;
+    width: 90%;
+    animation: modalIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.93); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+    padding: 4px 8px;
+}
+.modal-close:hover {
+    color: #fff;
+}
+
+.modal-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.modal-text {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 600px) {
+    .navbar {
+        gap: 10px;
+        padding: 0 10px;
+    }
+    .navbar .brand {
+        display: none;
+    }
+    .navbar button {
+        padding: 8px 16px;
+        font-size: 12px;
+        border-radius: 20px;
+    }
+    .modal-box {
+        padding: 30px 22px 28px;
+    }
+    .modal-text {
+        font-size: 14px;
+    }
+}
